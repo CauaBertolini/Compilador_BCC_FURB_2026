@@ -89,7 +89,7 @@ public class Semantico extends bcc.furb.br.services.gals.Semantico {
          case 121: acao121(token); break;
          case 122: acao122(); break;
          case 123: acao123(); break;
-         case 124: acao124(); break;
+         case 124: acao124(token); break;
          case 125: acao125(); break;
          case 126: acao126(); break;
          case 127: acao127(token); break;
@@ -326,9 +326,14 @@ public class Semantico extends bcc.furb.br.services.gals.Semantico {
       codigoObjeto.append("add\n");
    }
 
-   private void acao124() {
+   private void acao124(Token token) throws SemanticError {
+
+
       String tipo1 = pilhaTipos.pop();
       String tipo2 = pilhaTipos.pop();
+      if (!"int64".equals(tipo1) && !"float64".equals(tipo1) || !"int64".equals(tipo2) && !"float64".equals(tipo2) ) {
+         throw new SemanticError("tipos incompatíveis em operador aritmético -", token.getPosition());
+      }
       if ("int64".equals(tipo1) && "int64".equals(tipo2)) {
          pilhaTipos.push("int64");
       } else {
@@ -374,9 +379,9 @@ public class Semantico extends bcc.furb.br.services.gals.Semantico {
    }
 
    private void acao128(Token token) {
-     pilhaTipos.push("int64");
-     codigoObjeto.append("ldc.i8 " + token.getLexeme() + "\n");
-     codigoObjeto.append("conv.r8\n");
+      pilhaTipos.push("int64");
+      codigoObjeto.append("ldc.i8 " + token.getLexeme() + "\n");
+      codigoObjeto.append("conv.r8\n");
    }
 
 
