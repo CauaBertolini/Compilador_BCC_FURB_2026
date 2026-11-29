@@ -106,14 +106,17 @@ public class Semantico extends bcc.furb.br.services.gals.Semantico {
 
 
    private void acao101() {
+      codigoObjeto.append("// cabeçalho\n");
       codigoObjeto.append(".assembly extern mscorlib {}\n");
       codigoObjeto.append(".assembly _codigo_objeto{}\n");
       codigoObjeto.append(".module _codigo_objeto.exe\n");
       codigoObjeto.append("\n");
       codigoObjeto.append(".class public _codigo_objeto{\n");
-      codigoObjeto.append(".method static public void _principal(){\n");
-      codigoObjeto.append(".entrypoint\n");
-}
+      codigoObjeto.append("  .method static public void _principal(){\n");
+      codigoObjeto.append("     .entrypoint\n");
+      codigoObjeto.append("// cabeçalho\n");
+      codigoObjeto.append("\n");
+   }
 
    private void acao102(Token token) throws SemanticError {
       for (String id : tabelaSimbolos.keySet()) {
@@ -121,9 +124,10 @@ public class Semantico extends bcc.furb.br.services.gals.Semantico {
             throw new SemanticError(id + " identificador declarado, não utilizado", token.getPosition());
          }
       }
+      codigoObjeto.append("\n// fim de programa\n");
       codigoObjeto.append("ret\n");
       codigoObjeto.append("}\n");
-      codigoObjeto.append("}");
+      codigoObjeto.append("}\n");
    }
 
    private void acao103(Token token) {
@@ -133,7 +137,7 @@ public class Semantico extends bcc.furb.br.services.gals.Semantico {
    private void acao104(){
       tabelaSimbolos.put(identificador, 0);
       String tipo = getTipo(identificador);
-      codigoObjeto.append(".locals (" + tipo + " " + identificador + ") \n");
+      codigoObjeto.append(".locals(" + tipo + " " + identificador + ")\n");
    }
 
    private void acao105(Token token){
@@ -141,7 +145,7 @@ public class Semantico extends bcc.furb.br.services.gals.Semantico {
       tabelaSimbolos.put(identificador, tamanho);
       String tipo = getTipo(identificador);
 
-      codigoObjeto.append(".locals (" + tipo + "[] " + identificador + ") \n");
+      codigoObjeto.append(".locals(" + tipo + "[] " + identificador + ")\n");
       codigoObjeto.append("ldc.i4 " + tamanho + "\n");
       codigoObjeto.append("newarr [mscorlib]System." + getTipoCLR(tipo) + "\n");
       codigoObjeto.append("stloc " + identificador + "\n");
